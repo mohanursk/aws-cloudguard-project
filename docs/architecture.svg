@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="730" viewBox="0 0 680 730" font-family="Helvetica, Arial, DejaVu Sans, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="730" fill="#ffffff"/>
+<text x="40" y="28" font-size="20" font-weight="700" fill="#222" dominant-baseline="central">CloudGuard: automated AWS cost and security guardian</text>
+<text x="40" y="52" font-size="12" fill="#666" dominant-baseline="central">Serverless, built with Terraform and deployed through GitHub Actions</text>
+<g transform="translate(0,60)"><rect x="40" y="24" width="432" height="100" rx="12" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="56" y="44" dominant-baseline="central" font-size="12" fill="#555">Triggers</text>
+<rect x="56" y="56" width="190" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1"/>
+<text x="151.0" y="75" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#2C2C2C">EventBridge schedule</text>
+<text x="151.0" y="94" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5E5E5E">Daily scan</text>
+<rect x="266" y="56" width="190" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1"/>
+<text x="361.0" y="75" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#2C2C2C">CloudTrail event rule</text>
+<text x="361.0" y="94" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5E5E5E">Risky change detected</text>
+<path d="M256 124 L256 158" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="160" width="432" height="110" rx="12" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="56" y="180" dominant-baseline="central" font-size="12" fill="#555">Scanners (Lambda, Python)</text>
+<rect x="56" y="196" width="120" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="116.0" y="215" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#3C3489">Cost scan</text>
+<text x="116.0" y="234" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">Idle EC2, old EBS</text>
+<rect x="196" y="196" width="120" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="256.0" y="215" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#3C3489">Security scan</text>
+<text x="256.0" y="234" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">Open ports, S3</text>
+<rect x="336" y="196" width="120" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="396.0" y="215" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#3C3489">Tag audit</text>
+<text x="396.0" y="234" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">Missing tags</text>
+<rect x="504" y="160" width="136" height="110" rx="8" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1"/>
+<text x="572" y="186" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#2C2C2C">Your AWS account</text>
+<text x="572" y="210" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5E5E5E">EC2, EBS, S3</text>
+<text x="572" y="228" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5E5E5E">IAM, networking</text>
+<text x="572" y="248" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5E5E5E">Read-only role</text>
+<path d="M472 215 L502 215" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M256 270 L256 298" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="300" width="432" height="100" rx="12" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="56" y="320" dominant-baseline="central" font-size="12" fill="#555">Findings store</text>
+<rect x="56" y="332" width="190" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="151.0" y="351" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#085041">DynamoDB</text>
+<text x="151.0" y="370" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">Findings and history</text>
+<rect x="266" y="332" width="190" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="361.0" y="351" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#085041">S3 bucket</text>
+<text x="361.0" y="370" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">Daily JSON and CSV reports</text>
+<path d="M256 400 L256 428" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="430" width="432" height="100" rx="12" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="56" y="450" dominant-baseline="central" font-size="12" fill="#555">Act and report</text>
+<rect x="56" y="462" width="120" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="116.0" y="481" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#085041">SNS alerts</text>
+<text x="116.0" y="500" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">Email or Slack</text>
+<rect x="196" y="462" width="120" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="256.0" y="481" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#085041">Dashboard</text>
+<text x="256.0" y="500" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">S3 + CloudFront</text>
+<rect x="336" y="462" width="120" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="396.0" y="481" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#3C3489">Auto-fix</text>
+<text x="396.0" y="500" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">Stop idle dev EC2</text>
+<path d="M456 490 L572 490 L572 274" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="582" y="380" dominant-baseline="central" font-size="12" fill="#555">Remediates</text>
+<rect x="40" y="556" width="600" height="52" rx="8" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1"/>
+<text x="340.0" y="575" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#2C2C2C">Platform layer</text>
+<text x="340.0" y="594" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5E5E5E">Terraform, GitHub Actions, CloudWatch, IAM roles</text>
+<rect x="40" y="628" width="12" height="12" rx="2" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="58" y="634" dominant-baseline="central" font-size="12" fill="#444">Compute</text>
+<rect x="140" y="628" width="12" height="12" rx="2" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="158" y="634" dominant-baseline="central" font-size="12" fill="#444">Data and messaging</text>
+<rect x="290" y="628" width="12" height="12" rx="2" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="308" y="634" dominant-baseline="central" font-size="12" fill="#444">Triggers, account, platform</text></g>
+</svg>
