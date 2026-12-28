@@ -1,3 +1,3 @@
 locals {
-  name_prefix = "cloudguard-${var.environment}"
+  name_prefix = coalesce(var.name_prefix, "cloudguard-${var.environment}")
 }
