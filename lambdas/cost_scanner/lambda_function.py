@@ -1,4 +1,3 @@
-"""cloudguard-cost-scanner: finds unattached (billable) EBS volumes."""
 import os
 from datetime import datetime, timezone
 
@@ -10,18 +9,30 @@ table = boto3.resource("dynamodb").Table(os.environ["TABLE_NAME"])
 
 def lambda_handler(event, context):
     now = datetime.now(timezone.utc).isoformat()
-    volumes = ec2.describe_volumes(
+    findings = 0
+
+    paginator = ec2.get_paginator("describe_volumes")
+    pages = paginator.paginate(
         Filters=[{"Name": "status", "Values": ["available"]}]
-    )["Volumes"]
+    )
 
-    for v in volumes:
-        table.put_item(Item={
-            "resource_id": v["VolumeId"],
-            "detected_at": now,
-            "finding_type": "unattached_ebs",
-            "category": "cost",
-            "severity": "MEDIUM",
-            "detail": f"Unattached EBS volume, {v['Size']} GiB ({v['VolumeType']})",
-        })
+    for page in pages:
+        for vol in page["Volumes"]:
+            table.put_item(
+                Item={
+                    "resource_id": vol["VolumeId"],
+                    "detected_at": now,
+                    "finding_type": "unattached_ebs",
+                    "category": "cost",
+                    "severity": "medium",
+                    "size_gib": vol["Size"],
+                    "details": (
+                        f"{vol['Size']} GiB {vol['VolumeType']} volume in "
+                        f"{vol['AvailabilityZone']} is not attached to any instance"
+                    ),
+                }
+            )
+            findings += 1
 
-    return {"scanner": "cost", "findings": len(volumes)}
+    print(f"Scan complete. Findings: {findings}")
+    return {"findings": findings}
