@@ -22,3 +22,27 @@ import {
   to = module.cloudguard.aws_sns_topic.alerts
   id = "arn:aws:sns:ap-south-1:${var.account_id}:cloudguard-alerts"
 }
+
+import {
+  for_each = toset(["scanner", "orchestrator", "reporter", "autofix"])
+  to       = module.cloudguard.aws_iam_role.lambda[each.key]
+  id       = "cloudguard-${each.key}-role"
+}
+
+import {
+  for_each = toset(["scanner", "orchestrator", "reporter", "autofix"])
+  to       = module.cloudguard.aws_iam_policy.lambda[each.key]
+  id       = "arn:aws:iam::${var.account_id}:policy/cloudguard-${each.key}-policy"
+}
+
+import {
+  for_each = toset(["scanner", "orchestrator", "reporter", "autofix"])
+  to       = module.cloudguard.aws_iam_role_policy_attachment.custom[each.key]
+  id       = "cloudguard-${each.key}-role/arn:aws:iam::${var.account_id}:policy/cloudguard-${each.key}-policy"
+}
+
+import {
+  for_each = toset(["scanner", "orchestrator", "reporter", "autofix"])
+  to       = module.cloudguard.aws_iam_role_policy_attachment.basic[each.key]
+  id       = "cloudguard-${each.key}-role/arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+}
