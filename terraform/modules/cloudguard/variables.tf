@@ -8,3 +8,9 @@ variable "name_prefix" {
   type        = string
   default     = null
 }
+
+variable "dry_run" {
+  description = "Autofix only alerts while this is true. Keep it true unless testing the revoke path."
+  type        = string
+  default     = "true"
+}

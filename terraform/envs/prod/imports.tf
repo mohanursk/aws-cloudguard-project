@@ -46,3 +46,15 @@ import {
   to       = module.cloudguard.aws_iam_role_policy_attachment.basic[each.key]
   id       = "cloudguard-${each.key}-role/arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
+
+import {
+  for_each = toset(["cost-scanner", "security-scanner", "tag-auditor", "orchestrator", "reporter", "autofix"])
+  to       = module.cloudguard.aws_lambda_function.this[each.key]
+  id       = "cloudguard-${each.key}"
+}
+
+import {
+  for_each = toset(["cost-scanner", "security-scanner", "tag-auditor", "orchestrator", "reporter", "autofix"])
+  to       = module.cloudguard.aws_lambda_function.this[each.key]
+  id       = "cloudguard-${each.key}"
+}
