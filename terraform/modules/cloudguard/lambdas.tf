@@ -25,7 +25,10 @@ locals {
       dir     = "orchestrator"
       role    = "orchestrator"
       timeout = 60
-      env     = tomap({ TOPIC_ARN = aws_sns_topic.alerts.arn })
+      env = tomap({
+        TOPIC_ARN   = aws_sns_topic.alerts.arn
+        NAME_PREFIX = local.name_prefix
+      })
     }
     "reporter" = {
       dir     = "reporter"

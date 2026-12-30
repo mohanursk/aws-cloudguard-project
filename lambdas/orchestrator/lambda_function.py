@@ -6,11 +6,12 @@ import boto3
 lam = boto3.client("lambda")
 sns = boto3.client("sns")
 
-REPORTER = "cloudguard-reporter"
+PREFIX = os.environ.get("NAME_PREFIX", "cloudguard")
+REPORTER = f"{PREFIX}-reporter"
 SCANNERS = [
-    ("Cost: unattached EBS volumes", "cloudguard-cost-scanner"),
-    ("Security: open security groups", "cloudguard-security-scanner"),
-    ("Governance: missing tags", "cloudguard-tag-auditor"),
+    ("Cost: unattached EBS volumes", f"{PREFIX}-cost-scanner"),
+    ("Security: open security groups", f"{PREFIX}-security-scanner"),
+    ("Governance: missing tags", f"{PREFIX}-tag-auditor"),
 ]
 
 
@@ -43,7 +44,7 @@ def lambda_handler(event, context):
     message = (
         "CloudGuard scan summary\n\n"
         + "\n".join(lines)
-        + "\n\nFull details are stored in the DynamoDB table cloudguard-findings."
+        + f"\n\nFull details are stored in the DynamoDB table {PREFIX}-findings."
     )
     sns.publish(
         TopicArn=os.environ["TOPIC_ARN"],
