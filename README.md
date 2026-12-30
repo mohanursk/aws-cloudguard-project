@@ -126,6 +126,8 @@ Runs on the AWS free tier: Lambda (always-free 1M requests a month), DynamoDB (5
 | Report showed 3 findings instead of 4 | Dedupe keyed on `resource_id` only, merging two finding types on one volume | Key on `(resource_id, finding_type)` |
 | Real-time rule never matched | EventBridge API-call events need an active CloudTrail trail; Event history alone is not enough | Created a multi-region management-events trail |
 | Duplicate trail and bucket | A second trail is billed for a second copy of events | Deleted the extra trail and its bucket |
+| Repo code differed from the deployed Lambdas | The repo copies had been rewritten by hand | Downloaded the deployed code and made it the source of truth |
+| Sandbox would have called prod functions | Function names were hard-coded in the orchestrator | Read a `NAME_PREFIX` environment variable, set by Terraform |
 
 ## Repository layout
 ```
@@ -133,11 +135,20 @@ lambdas/        six Python functions (cost_scanner, security_scanner, tag_audito
                 orchestrator, reporter, autofix)
 docs/           architecture diagram and screenshots
 notes/          full resource inventory (the Terraform blueprint)
+terraform/      one reusable module plus a folder per environment (prod, sandbox)
 ```
+
+## Infrastructure as code
+The whole system is defined in Terraform (remote state in a versioned S3 bucket, one state file per environment):
+- `terraform/modules/cloudguard` holds every resource once: DynamoDB, S3, SNS, IAM, six Lambdas, EventBridge, the scheduler and the CloudTrail trail.
+- `terraform/envs/prod` and `terraform/envs/sandbox` call that module with different settings (names, `DRY_RUN`, whether to create the trail).
+- **How prod was adopted:** the console-built resources were imported one service at a time, and the code was adjusted until `terraform plan` showed no changes. Then everything was destroyed and rebuilt from code alone to prove the code is complete.
+- Sandbox is a second copy built from the same module, with no code changes between environments.
 
 ## Roadmap
 - [x] **Phase 1:** manual build in the console, tested end to end
-- [ ] **Phase 2:** rebuild with Terraform (remote state in S3), then GitHub Actions CI/CD (fmt, validate, tflint, plan on PR, apply with approval, OIDC)
+- [x] **Phase 2a: Terraform:** imported the live resources, rebuilt prod from code alone, and deployed an identical sandbox from the same module
+- [ ] **Phase 2b: CI/CD:** GitHub Actions with fmt, validate, tflint, plan on pull request, apply with approval, and OIDC
 - [ ] CloudFront in front of the report page (pending AWS account verification)
 - [ ] More checks: unused Elastic IPs, old snapshots, public S3 buckets
 
