@@ -87,3 +87,8 @@ import {
   to = module.cloudguard.aws_cloudtrail.this[0]
   id = "arn:aws:cloudtrail:ap-south-1:${var.account_id}:trail/cloudguard-trail"
 }
+
+import {
+  to = module.cloudguard.aws_scheduler_schedule.daily_scan
+  id = "default/cloudguard-daily-scan"
+}
